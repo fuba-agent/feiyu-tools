@@ -29,9 +29,12 @@ body{background:var(--bg)}
 .hero{padding:64px 0 44px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-160px;top:-140px;width:660px;height:660px;border-radius:50%;background:radial-gradient(circle,#EFF6FF 0%,rgba(244,248,255,0) 70%)}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:5px 12px;border-radius:999px}
-h1.hero-t{font-size:50px;line-height:1.2;letter-spacing:-.025em;margin:20px 0 18px;max-width:620px}
-h1.hero-t em{font-style:normal;color:var(--brand)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--brand);background:none;padding:0;border-radius:0}
+/* 前置小圆点（拍板：信息标签去胶囊底，圆点+字距加宽代替） */
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);flex:0 0 auto}
+h1.hero-t{font-size:50px;line-height:1.2;letter-spacing:-.025em;margin:20px 0 18px;max-width:760px}
+/* 孤字行修复：em「再去碰真钱。」整块不拆，第一行装不下整体掉行 → 断点落在逗号后（先在模拟盘练熟，/ 再去碰真钱。） */
+h1.hero-t em{font-style:normal;color:var(--brand);display:inline-block}
 html:not([lang="zh-CN"]) .hero-t em{margin-inline-start:.25em}
 .hero-p{font-size:15.5px;color:var(--t3);max-width:520px;margin:0 0 26px}
 .ticks{display:flex;gap:18px;font-size:13px;color:var(--t3);margin-bottom:26px;flex-wrap:wrap}
@@ -50,26 +53,29 @@ html:not([lang="zh-CN"]) .hero-t em{margin-inline-start:.25em}
 .steps-h h3{font-size:17px;margin-bottom:6px}
 .steps-h p{margin:0;font-size:13px;color:var(--t4)}
 .step{display:grid;grid-template-columns:26px 1fr;gap:11px;align-items:start}
-.step .no{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand-dk);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.step .no{width:26px;height:auto;border-radius:0;background:none;color:var(--brand-dk);font-size:13.5px;font-weight:700;padding-top:1px;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
 .step b{font-size:13.5px;color:var(--t1);display:block;margin-bottom:2px}
 .step span{font-size:12px;color:var(--t4)}
 /* 市场 */
 .market{padding:0 0 56px}
 .mk-grid{display:grid;grid-template-columns:1.62fr 1fr;gap:26px;align-items:start}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh);overflow:hidden}
-.panel-h{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
 .panel-h h3{font-size:15.5px}
 .panel-h .src{font-size:11.5px;color:var(--t4)}
-.filters{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line-split);flex-wrap:wrap}
-.filters button{border:1px solid transparent;background:var(--bg-2);color:var(--t3);font-size:12px;padding:4px 11px;border-radius:7px;cursor:pointer;font-family:inherit}
-.filters button.on{background:var(--brand-soft);color:var(--brand-dk);font-weight:600}
+.filters{display:flex;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line-split);flex-wrap:wrap}
+.filters button{border:1px solid transparent;background:none;color:var(--t3);font-size:12px;padding:4px 2px;border-radius:0;cursor:pointer;font-family:inherit}
+.filters button:hover{color:var(--t1)}
+.filters button.on{background:#1F2A37;color:#fff;font-weight:600;padding:4px 11px;border-radius:7px}
 table.tb.tk td{padding:11px 14px}
 table.tb.tk th{padding:9px 14px}
+table.tb.tk th:first-child,table.tb.tk td:first-child{padding-left:20px}
+table.tb.tk th:last-child,table.tb.tk td:last-child{padding-right:20px}
 .sym{font-weight:600;color:var(--t1);font-size:13.5px}
 .sym s{text-decoration:none;font-size:11px;color:var(--t4);font-weight:400;margin-left:5px}
 .down{color:var(--down)}
 .side-cards{display:grid;gap:14px}
-.mini{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:17px 18px;box-shadow:var(--sh)}
+.mini{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:20px;box-shadow:var(--sh)}
 .mini h4{font-size:14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
 .mini h4 span{font-size:11.5px;color:var(--t4);font-weight:400}
 .mini p{margin:0;font-size:12.5px;color:var(--t3);line-height:1.7}
@@ -79,11 +85,11 @@ table.tb.tk th{padding:9px 14px}
 .sec-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
 .sec-t h2{font-size:23px} .sec-t a{font-size:13px;color:var(--t3)}
 .chap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.chap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--sh);transition:.16s}
+.chap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sh);transition:.16s}
 .chap:hover{border-color:var(--line-hover);box-shadow:var(--sh-card)}
 .chap .no{font-size:11px;color:var(--t4);font-family:var(--mono);letter-spacing:.06em}
 .chap h4{font-size:14.5px;margin:7px 0 6px}
-.chap p{margin:0 0 12px;font-size:12px;color:var(--t4);line-height:1.6;min-height:38px}
+.chap p{margin:0 0 12px;font-size:12px;color:var(--t4);line-height:1.6;min-height:38px;text-wrap:balance}
 .chap .st{font-size:12px;display:flex;align-items:center;gap:6px}
 .chap .st.done{color:var(--ok)} .chap .st.now{color:var(--brand);font-weight:600} .chap .st.wait{color:var(--t4)}
 /* 四产品 */
@@ -122,7 +128,7 @@ footer{padding:42px 0 36px;background:#fff;border-top:1px solid var(--line)}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .pc:hover{border-color:var(--line-hover);box-shadow:0 8px 24px rgba(23,43,77,.06)}
 .pc img{width:100%;height:170px;object-fit:contain;background:linear-gradient(170deg,#F7FAFF,#FFFFFF);padding:10px 14px}
-.pc .bd{padding:16px 18px 18px}
+.pc .bd{padding:20px}
 .pc .t{font-size:15px;font-weight:650;color:var(--t1)}
 .pc .t i{font-style:normal;font-size:12px;font-weight:600;color:var(--brand);margin-right:8px}
 .pc .d{margin-top:7px;font-size:13.5px;line-height:1.6;color:var(--t3)}
@@ -231,7 +237,7 @@ footer{padding:42px 0 36px;background:#fff;border-top:1px solid var(--line)}
     <div class="filters"><button class="on" data-mkt="all">全部</button><button data-mkt="up">涨幅榜</button><button data-mkt="down">跌幅榜</button><button data-mkt="vol">成交额</button><button data-mkt="fr" disabled title="暂无数据源" aria-disabled="true">资金费 · 暂无</button><button data-mkt="new" disabled title="暂无数据源" aria-disabled="true">新上币 · 暂无</button></div>
     <div class="tblwrap"><table class="tb tk"><thead><tr><th>币种</th><th style="text-align:right">最新价</th><th style="text-align:right">24h 涨跌</th><th style="text-align:right">24h 成交额</th><th style="text-align:right">操作</th></tr></thead>
     <tbody id="mkt-rows"><tr><td colspan="5" style="text-align:center;color:var(--t4);padding:26px 14px">加载中…</td></tr></tbody></table></div>
-    <div style="padding:11px 16px;font-size:11.5px;color:var(--t4);border-top:1px solid var(--line-split)">全部与成交额按 24 小时成交额排序，涨幅榜与跌幅榜按 24 小时涨跌幅排序；行情来自交易所公开接口，仅供学习研究，不构成投资建议。</div>
+    <div style="padding:11px 20px;font-size:11.5px;color:var(--t4);border-top:1px solid var(--line-split)">全部与成交额按 24 小时成交额排序，涨幅榜与跌幅榜按 24 小时涨跌幅排序；行情来自交易所公开接口，仅供学习研究，不构成投资建议。</div>
   </div>
   <div class="side-cards">
     <div class="mini"><h4>学院课程 <span>24 课时 · 5 章</span></h4>
