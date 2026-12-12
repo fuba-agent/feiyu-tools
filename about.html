@@ -28,6 +28,19 @@
 <link rel="stylesheet" href="/static/assets/ocean/shell.css?v=20261212a">
 <link rel="stylesheet" href="/static/assets/ocean/app.css?v=20261212a">
 <link rel="stylesheet" href="/static/assets/ocean/pages/about.css?v=20261125a">
+<style id="dsc-about-20261212">
+main.pg-about{display:flex;justify-content:center}
+main.pg-about .d-wrap{margin:0;width:100%;max-width:1180px}
+.pg-about .d-kpi .v,.pg-about .v{font-size:20px}
+.pg-about .ic{margin-bottom:12px}
+.pg-about table td,.pg-about table th{padding:12px 20px}
+.pg-about .h-tbl td,.pg-about .h-tbl th{padding:12px 20px}
+.pg-about .d-note{padding:12px 20px}
+.pg-about .ab8{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg-about .ab8 li{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;gap:12px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);font-size:13px;line-height:1.7;color:var(--t3)}
+.pg-about .ab8 .i{width:20px;height:20px;color:var(--brand);margin-top:4px}
+.pg-about .about-sec h2{display:flex;align-items:center;gap:8px}
+</style>
 </head>
 <body id="top" class="pg-about-body">
 <header class="topbar fy-nav"><div class="wrap tb">
@@ -80,15 +93,15 @@
         <section class="about-sec" id="a8">
           <h2>八项能力</h2>
           <p>课程、行情研究、模拟靶场、复盘笔记、量化机器人、AI 实验室、数据包、社区——八块拼成一条学习闭环。</p>
-          <ul>
-            <li>课程：24 节，从看懂盘口到写下第一份复盘。</li>
-            <li>行情研究：异动、资费、爆仓、持仓，公开数据摊开看。</li>
-            <li>模拟靶场：1,000 USDm 练习，爆仓归零，不动真钱。</li>
-            <li>复盘笔记：每笔平仓留一条记录，按月看胜率与回撤。</li>
-            <li>量化机器人：把规则写成策略，纸面运行，不接真钱。</li>
-            <li>AI 实验室：用提示词生成策略草案，标注「演示模式」。</li>
-            <li>数据包：四份速查与模板，登录免费下载。</li>
-            <li>社区：论坛、群组、聊天，公开可读，写操作要登录。</li>
+          <ul class="ab8">
+            <li><svg class="i" aria-hidden="true"><use href="/static/assets/ocean/icons.svg#i-graduation-cap"></use></svg><span>课程：24 节，从看懂盘口到写下第一份复盘。</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/static/assets/ocean/icons.svg#i-chart-line-up"></use></svg><span>行情研究：异动、资费、爆仓、持仓，公开数据摊开看。</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/static/assets/ocean/icons.svg#i-target"></use></svg><span>模拟靶场：1,000 USDm 练习，爆仓归零，不动真钱。</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/static/assets/ocean/icons.svg#i-notebook"></use></svg><span>复盘笔记：每笔平仓留一条记录，按月看胜率与回撤。</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/static/assets/ocean/icons.svg#i-robot"></use></svg><span>量化机器人：把规则写成策略，纸面运行，不接真钱。</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/static/assets/ocean/icons.svg#i-lightning"></use></svg><span>AI 实验室：用提示词生成策略草案，标注「演示模式」。</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/static/assets/ocean/icons.svg#i-download-simple"></use></svg><span>数据包：四份速查与模板，登录免费下载。</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/static/assets/ocean/icons.svg#i-chat-circle-dots"></use></svg><span>社区：论坛、群组、聊天，公开可读，写操作要登录。</span></li>
           </ul>
         </section>
 
@@ -124,7 +137,7 @@
         </section>
 
         <section class="about-sec" id="a4">
-          <h2>风险声明</h2>
+          <h2>风险声明<span class="ic" aria-hidden="true"><svg class="i"><use href="/static/assets/ocean/icons.svg#i-shield-check"></use></svg></span></h2>
           <p><b>不构成投资建议。</b>这里只做信息整理：把公开数据摊开、排好、算清楚，剩下的判断是你自己的。</p>
           <p>合约有杠杆。会亏光本金，极端行情下还会穿仓倒欠。别拿交房租的钱、别拿借来的钱、别拿你以为输得起的钱进场。</p>
           <p>任何工具都替代不了你自己的风控。这里没有稳赚的东西；看到有人保证收益，那不是这站。</p>
@@ -132,7 +145,7 @@
         </section>
 
         <section class="about-sec" id="a7">
-          <h2>联系方式</h2>
+          <h2>联系方式<span class="ic" aria-hidden="true"><svg class="i"><use href="/static/assets/ocean/icons.svg#i-chat-circle-dots"></use></svg></span></h2>
           <p><b><a href="https://t.me/feiyu1108" target="_blank" rel="noopener">客服 <span>@feiyu1108</span></a>。</b>有事直接说，不用寒暄，不用先问「在吗」。</p>
           <p>会回：工具怎么用、数据对不上、页面挂了、想加什么功能、发现我算错了。前面这些我都愿意改。</p>
           <p>不回：喊单、带单、代操盘、拉群、帮你「看看这个币能不能进」。这类问题没有答案，我也不想装得知道。</p>
@@ -140,7 +153,7 @@
         </section>
 
         <section class="about-sec" id="a6">
-          <h2>更新日志</h2>
+          <h2>更新日志<span class="ic" aria-hidden="true"><svg class="i"><use href="/static/assets/ocean/icons.svg#i-notebook"></use></svg></span></h2>
           <div class="about-log">
             <div class="about-logrow"><div class="d">2026-12</div><div><b>全站改版</b><span>品牌视觉与页面结构升级</span></div></div>
             <div class="about-logrow"><div class="d">2026-11-20</div><div><b>说明页重做</b><span>换成可读长文：目录、分节、数据口径表；去掉装饰性 hero 和重复的手机版。</span></div></div>
